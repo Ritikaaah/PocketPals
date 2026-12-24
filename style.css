@@ -542,7 +542,8 @@
 .bunny-message {
     position: absolute;
     bottom: 224px;
-    left: 115px;
+    left: auto;
+    right: 20px;
     min-width: 110px;
     max-width: 150px;
     padding: 9px 12px;
@@ -646,4 +647,16 @@
     border-right: 1px solid #282828;
     border-bottom: 1px solid #282828;
     transform: rotate(45deg);
+}
+
+.bunny.extension-bunny {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    margin: 0;
+    z-index: 999999;
+    background: transparent;
+    border: none;
+    transform: scale(0.75);
+    transform-origin: bottom right;
 }
