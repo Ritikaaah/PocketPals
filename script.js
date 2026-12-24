@@ -6,12 +6,14 @@ const messages = [
     "Sending bunny hugs!",
     "Psst... take a break!",
     "You're doing great!",
-    "Boop! 🐰"
+    "Boop! 🐰",
+    "Drink Some Water! 💧"
 ];
 
 const bunny = document.querySelector(".bunny-motion");
+const bunnyClickTarget = document.querySelector(".extension-bunny") || bunny;
 
-bunny.addEventListener("click", () => {
+bunnyClickTarget.addEventListener("click", () => {
     if (bunny.classList.contains("hopping")) return;
 
     bunny.classList.add("hopping");
@@ -27,7 +29,7 @@ const bunnyMessage = document.querySelector(".bunny-message");
 
 let messageTimer;
 
-bunny.addEventListener("click", () => {
+bunnyClickTarget.addEventListener("click", () => {
     const randomIndex = Math.floor(Math.random() * messages.length);
 
     bunnyMessage.textContent = messages[randomIndex];

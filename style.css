@@ -659,4 +659,75 @@
     border: none;
     transform: scale(0.75);
     transform-origin: bottom right;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.bunny.extension-bunny:active {
+    cursor: grabbing;
+}
+
+.bunny.extension-bunny.walking {
+    transition: left 1.5s ease-in-out;
+}
+
+/* Mochi's little walking steps */
+
+.bunny.extension-bunny.walking .bunny-paw.left {
+    animation: paw-step 0.4s ease-in-out infinite alternate;
+}
+
+.bunny.extension-bunny.walking .bunny-paw.right {
+    animation: paw-step 0.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes paw-step {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-5px) rotate(-8deg);
+    }
+}
+
+.bunny.extension-bunny.walking .bunny-character {
+    animation: walking-bounce 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes walking-bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+.bunny.extension-bunny .bunny-head {
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.bunny.extension-bunny.facing-left .bunny-head {
+    transform: translateX(-4px) rotate(-5deg);
+}
+
+.bunny.extension-bunny.facing-left .bunny-eye.left {
+    left: 22px;
+}
+
+.bunny.extension-bunny.facing-left .bunny-eye.right {
+    left: 57px;
+    width: 4px;
+}
+
+.bunny.extension-bunny.facing-left .bunny-nose {
+    left: 42px;
+}
+
+.bunny.extension-bunny.facing-left .bunny-mouth {
+    left: 45px;
 }
