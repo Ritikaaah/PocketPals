@@ -2,6 +2,15 @@
 
 **A tiny pixel-art bunny to keep you company while browsing.**
 
+<p align="center">
+  <img src="assets/mochi.webp" width="180" alt="Mochi the bunny">
+  <img src="assets/mochi-message.webp" width="180" alt="Mochi asking for a snack">
+</p>
+
+<p align="center">
+  <em>Meet Mochi — your tiny browsing companion! 🥕</em>
+</p>
+
 Meet Mochi — your little browser companion! He wanders around webpages, reacts when you interact with him, and occasionally shares a cute message to brighten your day.
 
 ## ✨ Features
