@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Pocket Pals",
+  "version": "1.0.0",
+  "description": "A tiny pixel-art bunny to keep you company while browsing.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

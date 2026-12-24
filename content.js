@@ -1,0 +1,1 @@
+console.log("Pocket Pals is ready! 🐰");

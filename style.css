@@ -1,0 +1,649 @@
+.bunny {
+    width: 200px;
+    height: 250px;
+    background-color: #FCE4EC;
+    border: 2px solid black;
+    margin: 50px;
+    position: relative;
+}
+
+.bunny-character {
+    position: absolute;
+    inset: 0;
+    animation: bunny-idle 3s ease-in-out infinite;
+}
+
+.bunny-motion {
+    position: absolute;
+    inset: 0;
+}
+
+.bunny-motion.hopping {
+    animation: bunny-hop 0.5s ease-out;
+}
+
+.bunny-ear {
+    width: 30px;
+    height: 72px;
+    background-color: #282828;
+    position: absolute;
+    top: 25px;
+
+    clip-path: polygon(
+        20% 100%,
+        5% 65%,
+        8% 30%,
+        22% 8%,
+        50% 0%,
+        78% 8%,
+        92% 30%,
+        95% 65%,
+        80% 100%
+    );
+}
+
+.bunny-ear.left {
+    left: 52px;
+}
+
+.bunny-ear.right {
+    left: 112px;
+    transform-origin: bottom center;
+    animation: ear-wiggle 5s ease-in-out infinite;
+}
+
+.bunny-ear-inner {
+    width: 24px;
+    height: 66px;
+    background-color: #FFFFFF;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    clip-path: polygon(
+        20% 100%,
+        5% 65%,
+        8% 30%,
+        22% 8%,
+        50% 0%,
+        78% 8%,
+        92% 30%,
+        95% 65%,
+        80% 100%
+    );
+}
+
+.bunny-ear-inner::before {
+    content: '';
+    width: 12px;
+    height: 45px;
+    background-color: #F4A6B7;
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    opacity: 0.85;
+    clip-path: polygon(
+    25% 0,
+    75% 0,
+    75% 10%,
+    90% 10%,
+    90% 25%,
+    100% 25%,
+    100% 100%,
+    0 100%,
+    0 25%,
+    10% 25%,
+    10% 10%,
+    25% 10%
+);
+}
+
+.bunny-head {
+    width: 100px;
+    height: 90px;
+    background-color: #282828;
+    position: absolute;
+    top: 75px;
+    left: 48px;
+    z-index: 2;
+    clip-path: polygon(
+        28% 0%,
+        72% 0%,
+        72% 4%,
+        80% 4%,
+        80% 9%,
+        86% 9%,
+        86% 16%,
+        92% 16%,
+        92% 24%,
+        97% 24%,
+        97% 40%,
+        100% 40%,
+        100% 60%,
+        97% 60%,
+        97% 76%,
+        92% 76%,
+        92% 84%,
+        86% 84%,
+        86% 91%,
+        80% 91%,
+        80% 96%,
+        72% 96%,
+        72% 100%,
+        28% 100%,
+        28% 96%,
+        20% 96%,
+        20% 91%,
+        14% 91%,
+        14% 84%,
+        8% 84%,
+        8% 76%,
+        3% 76%,
+        3% 60%,
+        0% 60%,
+        0% 40%,
+        3% 40%,
+        3% 24%,
+        8% 24%,
+        8% 16%,
+        14% 16%,
+        14% 9%,
+        20% 9%,
+        20% 4%,
+        28% 4%
+    );
+}
+
+.bunny-eye {
+    width: 6px;
+    height: 8px;
+    background-color: #282828;
+    position: absolute;
+    top: 35px;
+    clip-path: polygon(
+        15% 0,
+        85% 0,
+        85% 25%,
+        100% 25%,
+        100% 85%,
+        85% 85%,
+        85% 100%,
+        15% 100%,
+        15% 85%,
+        0 85%,
+        0 15%,
+        15% 15%
+    );
+    animation: blink 4s infinite;
+    transform-origin: center;
+}
+
+.bunny-eye::after {
+    content: '';
+    width: 2px;
+    height: 2px;
+    background-color: #FFFFFF;
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    border-radius: 50%;
+}
+
+.bunny-eye.left {
+    left: 28px;
+}
+
+.bunny-eye.right {
+    left: 64px;
+}
+
+.bunny-nose {
+    width: 8px;
+    height: 6px;
+    background-color: #F4A6B7;
+    position: absolute;
+    top: 52px;
+    left: 46px;
+    border-radius: 0;
+    clip-path: polygon(
+        10% 0%,
+        90% 0%,
+        65% 75%,
+        50% 75%,
+        35% 75%
+    );
+}
+
+.bunny-mouth {
+    width: 2px;
+    height: 2px;
+    background-color: #282828;
+    position: absolute;
+    top: 59px;
+    left: 49px;
+    box-shadow:
+        -4px 0 #282828,
+        -4px 2px #282828,
+        -2px 4px #282828,
+        4px 0 #282828,
+        4px 2px #282828,
+        2px 4px #282828,
+        0 2px #282828,
+        0 4px #282828;      
+}
+
+.bunny-cheeks {
+    width: 14px;
+    height: 9px;
+    background-color: #F4A6B7;
+    position: absolute;
+    border-radius: 0;
+    top: 48px;
+    opacity: 0.65;
+    clip-path: polygon(
+        20% 0,
+        80% 0,
+        80% 20%,
+        100% 20%,
+        100% 80%,
+        80% 80%,
+        80% 100%,
+        20% 100%,
+        20% 80%,
+        0 80%,
+        0 20%,
+        20% 20%
+    );
+}
+
+.bunny-cheeks.left {
+    left: 12px;
+}
+
+.bunny-cheeks.right {
+    left: 72px;
+}
+
+.bunny-tail {
+    width: 24px;
+    height: 24px;
+    background-color: #FFFFFF;
+    position: absolute;
+    top: 195px;
+    left: 150px;
+    z-index: 0;
+    clip-path: polygon(
+        25% 0%,
+        55% 0%,
+        55% 12%,
+        75% 12%,
+        75% 25%,
+        88% 25%,
+        88% 38%,
+        100% 38%,
+        100% 62%,
+        88% 62%,
+        88% 75%,
+        75% 75%,
+        75% 88%,
+        55% 88%,
+        55% 100%,
+        25% 100%,
+        25% 88%,
+        12% 88%,
+        12% 75%,
+        0% 75%,
+        0% 25%,
+        12% 25%,
+        12% 12%,
+        25% 12%
+    );
+}
+
+.bunny-tail::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-color: #282828;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    clip-path: polygon(
+        25% 0%,
+        55% 0%,
+        55% 12%,
+        75% 12%,
+        75% 25%,
+        88% 25%,
+        88% 38%,
+        100% 38%,
+        100% 62%,
+        88% 62%,
+        88% 75%,
+        75% 75%,
+        75% 88%,
+        55% 88%,
+        55% 100%,
+        25% 100%,
+        25% 88%,
+        12% 88%,
+        12% 75%,
+        0% 75%,
+        0% 25%,
+        12% 25%,
+        12% 12%,
+        25% 12%
+    );
+}
+
+.bunny-tail::after {
+    content: '';
+    width: 22px;
+    height: 22px;
+    background-color: #FFFFFF;
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    clip-path: polygon(
+        25% 0%,
+        55% 0%,
+        55% 12%,
+        75% 12%,
+        75% 25%,
+        88% 25%,
+        88% 38%,
+        100% 38%,
+        100% 62%,
+        88% 62%,
+        88% 75%,
+        75% 75%,
+        75% 88%,
+        55% 88%,
+        55% 100%,
+        25% 100%,
+        25% 88%,
+        12% 88%,
+        12% 75%,
+        0% 75%,
+        0% 25%,
+        12% 25%,
+        12% 12%,
+        25% 12%
+    );
+}
+
+.bunny-body {
+    width: 110px;
+    height: 100px;
+    background-color: #FFFFFF;
+    border: 2px solid black;
+    position: absolute;
+    top: 147px;
+    left: 43px;
+    border-radius: 42% 42% 30% 30%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.bunny-body-inner {
+    position: absolute;
+    inset: 3px;
+    background-color: #FFFFFF;
+    border-radius: 42% 42% 30% 30%;
+    clip-path: polygon(
+        20% 0%,
+        80% 0%,
+        80% 3%,
+        88% 3%,
+        88% 10%,
+        95% 10%,
+        95% 25%,
+        100% 25%,
+        100% 75%,
+        95% 75%,
+        95% 88%,
+        88% 88%,
+        88% 95%,
+        75% 95%,
+        75% 100%,
+        25% 100%,
+        25% 95%,
+        12% 95%,
+        12% 88%,
+        5% 88%,
+        5% 75%,
+        0% 75%,
+        0% 25%,
+        5% 25%,
+        5% 10%,
+        12% 10%,
+        12% 3%,
+        20% 3%
+    );
+}
+
+.bunny-belly {
+    width: 38px;
+    height: 30px;
+    background-color: #F4A6B7;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 45% 45% 40% 40%;
+    opacity: 0.65;
+}
+
+.bunny-paw {
+    width: 32px;
+    height: 18px;
+    background-color: #F4A6B7;
+    position: absolute;
+    bottom: 0;
+    border-radius: 0;
+    z-index: 3;
+    clip-path: polygon(
+        22% 0%,
+        78% 0%,
+        78% 17%,
+        88% 17%,
+        88% 39%,
+        94% 39%,
+        94% 67%,
+        100% 67%,
+        94% 100%,
+        6% 100%,
+        0% 67%,
+        6% 67%,
+        6% 39%,
+        12% 39%,
+        12% 17%,
+        22% 17%
+    );
+}
+
+.bunny-paw::before {
+    content: '';
+    width: 4px;
+    height: 3px;
+    background-color: #D98298;
+    position: absolute;
+    bottom: 4px;
+    left: 5px;
+    box-shadow:
+        9px 0 #D98298,
+        18px 0 #D98298;
+}
+
+.bunny-paw.left {
+    left: 48px;
+}
+
+.bunny-paw.right {
+    left: 120px;
+}
+
+.bunny-face {
+    position: absolute;
+    inset: 3px;
+    background-color: white;
+    clip-path: polygon(
+        28% 0%,
+        72% 0%,
+        72% 4%,
+        80% 4%,
+        80% 9%,
+        86% 9%,
+        86% 16%,
+        92% 16%,
+        92% 24%,
+        97% 24%,
+        97% 40%,
+        100% 40%,
+        100% 60%,
+        97% 60%,
+        97% 76%,
+        92% 76%,
+        92% 84%,
+        86% 84%,
+        86% 91%,
+        80% 91%,
+        80% 96%,
+        72% 96%,
+        72% 100%,
+        28% 100%,
+        28% 96%,
+        20% 96%,
+        20% 91%,
+        14% 91%,
+        14% 84%,
+        8% 84%,
+        8% 76%,
+        3% 76%,
+        3% 60%,
+        0% 60%,
+        0% 40%,
+        3% 40%,
+        3% 24%,
+        8% 24%,
+        8% 16%,
+        14% 16%,
+        14% 9%,
+        20% 9%,
+        20% 4%,
+        28% 4%
+    );
+}
+
+.bunny-character.hopping {
+    animation: bunny-hop 0.5s ease-out;
+}
+
+.bunny-message {
+    position: absolute;
+    bottom: 224px;
+    left: 115px;
+    min-width: 110px;
+    max-width: 150px;
+    padding: 9px 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #282828;
+    border-radius: 12px;
+    color: #282828;
+    font-size: 12px;
+    text-align: center;
+    z-index: 5;
+}
+
+@keyframes blink {
+    0%, 90%, 100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes ear-wiggle {
+    0%, 90%, 100% {
+        transform: rotate(0deg);
+    }
+
+    94% {
+        transform: rotate(8deg);
+    }
+
+    97% {
+        transform: rotate(-4deg);
+    }
+}
+
+.bunny-ear.left.twitching {
+    transform-origin: bottom center;
+    animation: ear-twitch 0.5s ease-in-out;
+}
+
+@keyframes ear-twitch {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    30% {
+        transform: rotate(-10deg);
+    }
+    60% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes bunny-idle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes bunny-hop {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    35% {
+        transform: translateY(-18px);
+    }
+
+    55% {
+        transform: translateY(-20px);
+    }
+
+    75% {
+        transform: translateY(0);
+    }
+}
+
+.bunny-message {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.bunny-message.show-message {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bunny-message::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background-color: #FFFFFF;
+    border-right: 1px solid #282828;
+    border-bottom: 1px solid #282828;
+    transform: rotate(45deg);
+}
