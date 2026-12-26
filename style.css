@@ -672,8 +672,6 @@
     transition: left 1.5s ease-in-out;
 }
 
-/* Mochi's little walking steps */
-
 .bunny.extension-bunny.walking .bunny-paw.left {
     animation: paw-step 0.4s ease-in-out infinite alternate;
 }
@@ -730,4 +728,121 @@
 
 .bunny.extension-bunny.facing-left .bunny-mouth {
     left: 45px;
+}
+
+.bunny.extension-bunny.sleeping .bunny-character {
+    animation: none;
+}
+
+.bunny-motion.sleeping .bunny-ear {
+    animation: none;
+    height: 55px;
+    top: 35px;
+    transform-origin: bottom center;
+}
+
+.bunny-motion.sleeping .bunny-ear.left {
+    transform: rotate(25deg);
+}
+
+.bunny-motion.sleeping .bunny-ear.right {
+    transform: rotate(-25deg);
+}
+
+.bunny-motion.sleeping .bunny-eye {
+    animation: none;
+    height: 2px;
+    clip-path: none;
+    border-radius: 2px;
+    transform: none;
+}
+
+.bunny-motion.sleeping .bunny-eye::after {
+    display: none;
+}
+
+.bunny-motion.sleeping .bunny-body {
+    width: 105px;
+    height: 105px;
+    left: 45px;
+    top: 145px;
+    border-radius: 50%;
+}
+
+.bunny-motion.sleeping .bunny-paw {
+    width: 26px;
+    height: 14px;
+    bottom: 4px;
+}
+
+.bunny-motion.sleeping .bunny-paw.left {
+    left: 58px;
+}
+
+.bunny-motion.sleeping .bunny-paw.right {
+    left: 104px;
+}
+
+.bunny-motion.sleeping .bunny-body {
+    animation: sleepy-breathing 3s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes sleepy-breathing {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+.bunny-motion.waking {
+    animation: bunny-wake 0.7s ease-out;
+}
+
+@keyframes bunny-wake {
+    0% {
+        transform: scale(0.96, 0.92);
+    }
+
+    35% {
+        transform: scale(0.94, 1.06) translateY(-5px);
+    }
+
+    65% {
+        transform: scale(1.02, 0.98) translateY(-2px);
+    }
+
+    100% {
+        transform: scale(1, 1) translateY(0);
+    }
+}
+
+.bunny-motion.waking .bunny-ear {
+    transform-origin: bottom center;
+    animation: ear-wake 0.7s ease-out;
+}
+
+.bunny-motion.waking .bunny-ear.left {
+    animation-name: ear-wake-left;
+}
+
+.bunny-motion.waking .bunny-ear.right {
+    animation-name: ear-wake-right;
+}
+
+@keyframes ear-wake-left {
+    0% { transform: rotate(25deg); }
+    45% { transform: rotate(-8deg); }
+    75% { transform: rotate(3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes ear-wake-right {
+    0% { transform: rotate(-25deg); }
+    45% { transform: rotate(8deg); }
+    75% { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
 }

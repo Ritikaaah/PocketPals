@@ -127,6 +127,10 @@ function scheduleWandering() {
     const randomDelay = Math.floor(Math.random() * 7000) + 8000;
 
     walkTimer = setTimeout(() => {
+        if (bunnyContainer.querySelector(".bunny-motion").classList.contains("sleeping")) {
+            scheduleWandering();
+            return;
+        }
         if (isDragging) {
             scheduleWandering();
             return;

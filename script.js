@@ -12,12 +12,12 @@ const messages = [
 
 const bunny = document.querySelector(".bunny-motion");
 const bunnyClickTarget = document.querySelector(".extension-bunny") || bunny;
-
-bunnyClickTarget.addEventListener("click", () => {
-    if (bunny.classList.contains("hopping")) return;
-
-    bunny.classList.add("hopping");
+bunny.addEventListener("animationend", (event) => {
+    if (event.animationName === "bunny-wake") {
+        bunny.classList.remove("waking");
+    }
 });
+
 
 bunny.addEventListener("animationend", (event) => {
     if (event.animationName === "bunny-hop") {
@@ -28,8 +28,39 @@ bunny.addEventListener("animationend", (event) => {
 const bunnyMessage = document.querySelector(".bunny-message");
 
 let messageTimer;
+let isSleeping = false;
+let sleepTimer;
 
 bunnyClickTarget.addEventListener("click", () => {
+
+    // If Mochi is sleeping, wake him up
+    if (isSleeping) {
+        isSleeping = false;
+
+        clearTimeout(sleepTimer);
+
+        bunny.classList.remove("sleeping");
+        bunny.classList.add("waking");
+
+        bunnyMessage.textContent = "Mmm... five more minutes? 💤";
+        bunnyMessage.classList.add("show-message");
+
+        clearTimeout(messageTimer);
+
+        messageTimer = setTimeout(() => {
+            bunnyMessage.classList.remove("show-message");
+        }, 3000);
+
+        scheduleSleep();
+
+        return;
+    }
+
+    // Normal click behaviour
+    if (bunny.classList.contains("hopping")) return;
+
+    bunny.classList.add("hopping");
+
     const randomIndex = Math.floor(Math.random() * messages.length);
 
     bunnyMessage.textContent = messages[randomIndex];
@@ -46,7 +77,7 @@ function scheduleIdleHop() {
     const randomDelay = Math.floor(Math.random() * 10000) + 10000;
 
     setTimeout(() => {
-        if (!bunny.classList.contains("hopping")) {
+        if (!isSleeping && !bunny.classList.contains("hopping")) {
             bunny.classList.add("hopping");
         }
 
@@ -62,6 +93,10 @@ function scheduleEarTwitch() {
     const randomDelay = Math.floor(Math.random() * 10000) + 10000;
 
     setTimeout(() => {
+        if (isSleeping) {
+            scheduleEarTwitch();
+            return;
+        }
         leftEar.classList.remove("twitching");
 
         // Restart the animation
@@ -83,6 +118,10 @@ function scheduleIdleMessage() {
     const randomDelay = Math.floor(Math.random() * 10000) + 10000;
 
     setTimeout(() => {
+        if (isSleeping) {
+            scheduleIdleMessage();
+            return;
+        }
         const randomIndex = Math.floor(Math.random() * messages.length);
 
         bunnyMessage.textContent = messages[randomIndex];
@@ -99,3 +138,17 @@ function scheduleIdleMessage() {
 }
 
 scheduleIdleMessage();
+
+function scheduleSleep() {
+    const randomDelay = Math.floor(Math.random() * 300000) + 300000;
+
+    sleepTimer = setTimeout(() => {
+        if (isSleeping) return;
+
+        isSleeping = true;
+        bunny.classList.add("sleeping");
+
+    }, randomDelay);
+}
+
+scheduleSleep();
