@@ -30,33 +30,37 @@ const bunnyMessage = document.querySelector(".bunny-message");
 let messageTimer;
 let isSleeping = false;
 let sleepTimer;
+let wakeTimer;
+
+function wakeMochi() {
+    if (!isSleeping) return;
+
+    isSleeping = false;
+
+    clearTimeout(sleepTimer);
+    clearTimeout(wakeTimer);
+
+    bunny.classList.remove("sleeping");
+    bunny.classList.add("waking");
+
+    bunnyMessage.textContent = "Mmm... five more minutes? 💤";
+    bunnyMessage.classList.add("show-message");
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+        bunnyMessage.classList.remove("show-message");
+    }, 3000);
+
+    scheduleSleep();
+}
 
 bunnyClickTarget.addEventListener("click", () => {
-
-    // If Mochi is sleeping, wake him up
-    if (isSleeping) {
-        isSleeping = false;
-
-        clearTimeout(sleepTimer);
-
-        bunny.classList.remove("sleeping");
-        bunny.classList.add("waking");
-
-        bunnyMessage.textContent = "Mmm... five more minutes? 💤";
-        bunnyMessage.classList.add("show-message");
-
-        clearTimeout(messageTimer);
-
-        messageTimer = setTimeout(() => {
-            bunnyMessage.classList.remove("show-message");
-        }, 3000);
-
-        scheduleSleep();
-
+        if (isSleeping) {
+        wakeMochi();
         return;
     }
 
-    // Normal click behaviour
     if (bunny.classList.contains("hopping")) return;
 
     bunny.classList.add("hopping");
@@ -147,6 +151,12 @@ function scheduleSleep() {
 
         isSleeping = true;
         bunny.classList.add("sleeping");
+
+        const napDuration = Math.floor(Math.random() * 30000) + 30000;
+
+        wakeTimer = setTimeout(() => {
+            wakeMochi();
+        }, napDuration);
 
     }, randomDelay);
 }
